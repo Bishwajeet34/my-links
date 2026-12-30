@@ -78,7 +78,7 @@ const pages=[
  ['LinkedIn','Connect with me','in','#1069c6','https://www.linkedin.com/in/bishwajeetdutta/'],
  ['GitHub','Explore my repositories','git','#464654',github],
  ['My Portfolio','Data Science, ML & AI Agents','web','#7561ce',portfolio],
- ['Email Me','Internships & collaborations','mail','#237c7a','mailto:bishwajeetdutta34@gmail.com']
+ ['Email Me','Internships & collaborations','mail','#237c7a','https://mail.google.com/mail/?view=cm&fs=1&to=bishwajeetdutta34%40gmail.com']
  ],
  [
  ['AI Agent Simulation','Try a seven-step walkthrough','brain','#7463c7',portfolio+'#task'],
@@ -98,7 +98,7 @@ $('.share').onclick=async()=>{
 };
 for(const [name,,id,,url] of pages[0]){
  const a=document.createElement('a');a.href=url;a.setAttribute('aria-label',name);a.title=name;a.innerHTML=icon(id);
- if(id!=='mail'){a.target='_blank';a.rel='noopener noreferrer'}
+ a.target='_blank';a.rel='noopener noreferrer';
  $('nav').append(a)
 }
 function render(n){
@@ -106,11 +106,11 @@ function render(n){
  $('section').replaceChildren();
  for(const [name,sub,id,color,url] of pages[n]){
   const card=document.createElement('article'),a=document.createElement('a'),b=document.createElement('button');
-  a.href=url;if(id!=='mail'){a.target='_blank';a.rel='noopener noreferrer'}
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';
   a.innerHTML='<span class="art">'+icon(id)+'</span><span><strong>'+name+'</strong><small>'+sub+'</small></span>';
   a.style.setProperty('--color',color);b.className='copy';b.innerHTML=icon('copy');
   b.title=id==='mail'?'Copy email address':'Copy '+name+' link';b.setAttribute('aria-label',b.title);
-  b.onclick=()=>copy(url.replace(/^mailto:/,''));
+  b.onclick=()=>copy(id==='mail'?new URL(url).searchParams.get('to'):url);
   card.append(a,b);$('section').append(card)
  }
 }
